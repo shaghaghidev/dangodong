@@ -1,0 +1,6 @@
+{
+  "name": "دُنگ‌پلاس",
+  "description": "محاسبه‌گر مدرن و دقیق دنگ سفر و دورهمی با صندوق مشترک، ضرایب سهم‌بندی و خروجی فیش",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
