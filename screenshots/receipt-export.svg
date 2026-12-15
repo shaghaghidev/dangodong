@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Dangodong High-DPI Receipt Export Preview">
+  <rect width="800" height="500" rx="20" fill="#eef2f7" />
+  <rect x="0.75" y="0.75" width="798.5" height="498.5" rx="19.5" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Centered Fintech Digital Receipt Card -->
+  <rect x="130" y="24" width="540" height="452" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <path d="M 150 24 H 650 A 20 20 0 0 1 670 44 V 33 H 130 V 44 A 20 20 0 0 1 150 24 Z" fill="#059669" />
+
+  <!-- Receipt Header -->
+  <rect x="598" y="48" width="40" height="40" rx="11" fill="#059669" />
+  <circle cx="613" cy="65" r="5.5" fill="none" stroke="#ffffff" stroke-width="2" />
+  <circle cx="623" cy="72" r="5.5" fill="none" stroke="#ffffff" stroke-width="2" />
+
+  <text x="586" y="66" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">دَنـگُ دُنگ</text>
+  <text x="586" y="83" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="600" fill="#047857">Dangodong  ·  فیش تسویه حساب</text>
+  <text x="162" y="66" text-anchor="start" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#64748b">۲۴ آذر ۱۴۰۵</text>
+
+  <text x="638" y="116" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">سفر شمال</text>
+
+  <!-- Hero Summary Box -->
+  <rect x="162" y="132" width="476" height="72" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" />
+  <line x1="320" y1="146" x2="320" y2="190" stroke="#a7f3d0" stroke-width="1" />
+  <line x1="480" y1="146" x2="480" y2="190" stroke="#a7f3d0" stroke-width="1" />
+
+  <text x="559" y="158" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">مجموع کل هزینه‌ها</text>
+  <text x="559" y="184" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="14" font-weight="800" fill="#047857">1,250,000 تومان</text>
+
+  <text x="400" y="158" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">تعداد اعضا</text>
+  <text x="400" y="184" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="14" font-weight="800" fill="#0f172a">۳ نفر</text>
+
+  <text x="241" y="158" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">تعداد انتقال‌ها</text>
+  <text x="241" y="184" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="14" font-weight="800" fill="#0f172a">۲ انتقال</text>
+
+  <!-- Transfers Section -->
+  <text x="638" y="232" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">لیست تسویه‌حساب‌ها (کارت‌به‌کارت)</text>
+
+  <!-- Transfer Card 1 -->
+  <rect x="162" y="246" width="476" height="72" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="622" y="272" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">سارا  ←  علی</text>
+  <text x="178" y="272" text-anchor="start" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#059669">250,000 تومان</text>
+  <rect x="178" y="284" width="444" height="24" rx="6" fill="#f1f5f9" />
+  <text x="612" y="300" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="500" fill="#475569">شماره کارت علی:</text>
+  <text x="188" y="300" text-anchor="start" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">6037  9918  4520  1184</text>
+
+  <!-- Transfer Card 2 -->
+  <rect x="162" y="330" width="476" height="52" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
+  <text x="622" y="361" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">رضا  ←  علی   ✓ پرداخت شد</text>
+  <text x="178" y="361" text-anchor="start" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#059669">200,000 تومان</text>
+
+  <!-- Member Balances Summary Line -->
+  <line x1="162" y1="400" x2="638" y2="400" stroke="#e2e8f0" stroke-width="1" />
+  <text x="638" y="420" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155">علی (+450,000)  ·  سارا (-250,000)  ·  رضا (-200,000)</text>
+
+  <!-- Receipt Signature Footer -->
+  <line x1="162" y1="438" x2="638" y2="438" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="400" y="460" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">محاسبه‌شده با دَنـگُ دُنگ  |  shaghaghidev.ir</text>
+</svg>

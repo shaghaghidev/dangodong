@@ -8,18 +8,19 @@
 
 <br />
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_App-10B981?style=for-the-badge)](https://shaghaghidev.ir/showcase/dangodong)
 [![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Persian RTL](https://img.shields.io/badge/Persian_RTL-Supported-059669?style=for-the-badge)](#-features)
+[![Persian RTL](https://img.shields.io/badge/Persian_RTL-Supported-059669?style=for-the-badge)](#-key-features)
 [![Serverless](https://img.shields.io/badge/Serverless-LocalStorage-0284C7?style=for-the-badge)](#-algorithm--architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7C3AED?style=for-the-badge)](#-author--license)
 [![Status](https://img.shields.io/badge/Status-Production_Ready-EA580C?style=for-the-badge)](#-getting-started--deployment)
 
 <br />
 
-[Live Demo](https://shaghaghidev.github.io/dangodong/) · [Features](#-key-features) · [How It Works](#-algorithm--architecture) · [Installation](#-getting-started--deployment)
+[Live Demo](https://shaghaghidev.ir/showcase/dangodong) · [Features](#-key-features) · [How It Works](#-algorithm--architecture) · [Installation](#-getting-started--deployment)
 
 </div>
 
@@ -46,28 +47,47 @@
 
 ## Screenshots & Showcase
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Desktop — Light Mode</strong><br /><br />
-      <img src="./screenshots/desktop-light.png" alt="Dangodong Desktop Light Mode" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Desktop — Dark Mode</strong><br /><br />
-      <img src="./screenshots/desktop-dark.png" alt="Dangodong Desktop Dark Mode" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Mobile Responsive View</strong><br /><br />
-      <img src="./screenshots/mobile-view.png" alt="Dangodong Mobile Responsive View" />
-    </td>
-    <td align="center" width="50%">
-      <strong>3x High-DPI Receipt PNG Export</strong><br /><br />
-      <img src="./screenshots/receipt-export.png" alt="Dangodong High-DPI Receipt Export" />
-    </td>
-  </tr>
+<div align="center">
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="50%" align="center">Desktop — Light Mode</th>
+      <th width="50%" align="center">Desktop — Dark Mode</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <img src="./screenshots/desktop-light.svg" alt="Dangodong Desktop Light Mode" width="100%" />
+      </td>
+      <td width="50%" align="center">
+        <img src="./screenshots/desktop-dark.svg" alt="Dangodong Desktop Dark Mode" width="100%" />
+      </td>
+    </tr>
+  </tbody>
 </table>
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="50%" align="center">Mobile Responsive View</th>
+      <th width="50%" align="center">3x High-DPI Receipt PNG Export</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <img src="./screenshots/mobile-view.svg" alt="Dangodong Mobile Responsive View" width="100%" />
+      </td>
+      <td width="50%" align="center">
+        <img src="./screenshots/receipt-export.svg" alt="Dangodong High-DPI Receipt Export" width="100%" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
 
 ---
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Dangodong Mobile Responsive View Preview">
+  <rect width="800" height="500" rx="20" fill="#eef2f7" />
+  <rect x="0.75" y="0.75" width="798.5" height="498.5" rx="19.5" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Subtle Centered Phone Frame -->
+  <rect x="256" y="22" width="288" height="456" rx="34" fill="#0f172a" />
+  <rect x="264" y="30" width="272" height="440" rx="28" fill="#f6f8fb" />
+
+  <!-- Mobile Top Bar -->
+  <rect x="264" y="30" width="272" height="48" rx="28" fill="#ffffff" />
+  <rect x="264" y="54" width="272" height="24" fill="#ffffff" />
+  <line x1="264" y1="78" x2="536" y2="78" stroke="#e2e8f0" stroke-width="1" />
+  <text x="518" y="60" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">دَنـگُ دُنگ</text>
+  <rect x="282" y="42" width="28" height="26" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <circle cx="296" cy="55" r="4.5" fill="none" stroke="#059669" stroke-width="1.6" />
+
+  <!-- Start Card inside Mobile -->
+  <rect x="278" y="92" width="244" height="314" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+  <text x="506" y="122" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">حساب‌وکتاب سفر بی‌دردسر</text>
+  <text x="506" y="142" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="9.5" fill="#64748b">اسم سفر و رفقا رو اضافه کن</text>
+
+  <!-- Title Input -->
+  <rect x="294" y="156" width="212" height="34" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="494" y="177" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">سفر شمال</text>
+
+  <!-- Interactive Tag Builder Card -->
+  <rect x="294" y="202" width="212" height="142" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="494" y="222" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155">همسفرها و اعضای جمع</text>
+  <text x="306" y="222" text-anchor="start" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="9" fill="#64748b">۳ نفر اضافه شده</text>
+
+  <!-- Member Input + Plus Button -->
+  <rect x="344" y="232" width="150" height="32" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="484" y="252" text-anchor="end" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" fill="#94a3b8">نام را بنویسید</text>
+  <rect x="306" y="232" width="32" height="32" rx="9" fill="#059669" />
+  <text x="322" y="253" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">+</text>
+
+  <!-- Interactive Member Chips -->
+  <rect x="306" y="276" width="188" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+  <rect x="444" y="286" width="42" height="24" rx="7" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" />
+  <text x="465" y="302" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e293b">× علی</text>
+  <rect x="392" y="286" width="46" height="24" rx="7" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" />
+  <text x="415" y="302" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e293b">× سارا</text>
+  <rect x="342" y="286" width="44" height="24" rx="7" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" />
+  <text x="364" y="302" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e293b">× رضا</text>
+
+  <!-- Start CTA Button -->
+  <rect x="294" y="356" width="212" height="36" rx="11" fill="#059669" />
+  <text x="400" y="378" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">شروع محاسبه دنگ  ←</text>
+
+  <!-- Mobile Bottom Navigation -->
+  <rect x="264" y="422" width="272" height="48" rx="24" fill="#ffffff" />
+  <rect x="264" y="422" width="272" height="24" fill="#ffffff" />
+  <line x1="264" y1="422" x2="536" y2="422" stroke="#e2e8f0" stroke-width="1" />
+  <text x="502" y="451" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#059669">هزینه‌ها</text>
+  <text x="434" y="451" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="9.5" fill="#64748b">اعضا</text>
+  <text x="366" y="451" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="9.5" fill="#64748b">تسویه</text>
+  <text x="298" y="451" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="9.5" fill="#64748b">راهنما</text>
+</svg>
