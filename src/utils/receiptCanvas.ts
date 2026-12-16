@@ -84,6 +84,16 @@ function drawBrandEmblem(
   ctx.restore();
 }
 
+function loadBrandLogo(src: string): Promise<HTMLImageElement | null> {
+  if (typeof Image === 'undefined') return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export async function renderReceiptPngDataUrl(
   event: DongEvent,
   settlement: SettlementResult,
@@ -92,6 +102,7 @@ export async function renderReceiptPngDataUrl(
   if (typeof document !== 'undefined' && document.fonts?.ready) {
     await document.fonts.ready;
   }
+  const logoImg = await loadBrandLogo('./logo.png');
 
   const theme = ACCENT_THEMES[accent] || ACCENT_THEMES.emerald;
   const width = 820;
@@ -177,7 +188,11 @@ export async function renderReceiptPngDataUrl(
 
   // 1. Header Section: Brand + Event Title + Jalali Date
   const headerTop = cardY + 34;
-  drawBrandEmblem(ctx, contentRight - 46, headerTop, 46, theme.primary);
+  if (logoImg) {
+    ctx.drawImage(logoImg, contentRight - 46, headerTop, 46, 46);
+  } else {
+    drawBrandEmblem(ctx, contentRight - 46, headerTop, 46, theme.primary);
+  }
 
   ctx.fillStyle = '#0f172a';
   ctx.font = '800 22px Vazirmatn, sans-serif';

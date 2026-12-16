@@ -8,7 +8,7 @@ interface SummarySidebarProps {
   event: DongEvent;
   settlement: SettlementResult;
   onNavigate: (tab: ActiveTab) => void;
-  onCopyShareLink: () => void;
+  onCopyShareLink: () => Promise<boolean>;
 }
 
 export function SummarySidebar({
@@ -20,10 +20,12 @@ export function SummarySidebar({
   const [linkCopied, setLinkCopied] = useState(false);
   const treasurer = event.members.find((m) => m.id === event.treasurerId);
 
-  const handleCopy = () => {
-    onCopyShareLink();
-    setLinkCopied(true);
-    setTimeout(() => setLinkCopied(false), 2000);
+  const handleCopy = async () => {
+    const ok = await onCopyShareLink();
+    if (ok) {
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
+    }
   };
 
   return (
@@ -45,17 +47,19 @@ export function SummarySidebar({
           <button
             type="button"
             onClick={handleCopy}
+            title="کپی لینک مشاهده و اشتراک‌گذاری این حساب برای ارسال در گروه"
+            aria-label="کپی لینک مشاهده و اشتراک‌گذاری این حساب برای ارسال در گروه"
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap"
           >
             {linkCopied ? (
               <>
                 <Check className="h-3.5 w-3.5 accent-text" aria-hidden="true" />
-                <span>کپی شد</span>
+                <span>لینک حساب کپی شد</span>
               </>
             ) : (
               <>
                 <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>لینک اشتراک</span>
+                <span>اشتراک‌گذاری حساب</span>
               </>
             )}
           </button>

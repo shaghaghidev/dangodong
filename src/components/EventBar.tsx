@@ -1,4 +1,4 @@
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import type { DongEvent } from '../types/dong';
 
 interface EventBarProps {
@@ -8,6 +8,7 @@ interface EventBarProps {
   onCreateEvent: () => void;
   onRenameEvent: () => void;
   onDeleteEvent: () => void;
+  onOpenResetModal: () => void;
 }
 
 export function EventBar({
@@ -17,6 +18,7 @@ export function EventBar({
   onCreateEvent,
   onRenameEvent,
   onDeleteEvent,
+  onOpenResetModal,
 }: EventBarProps) {
   return (
     <div className="mb-5 flex items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
@@ -48,6 +50,17 @@ export function EventBar({
       </div>
 
       <div className="flex items-center gap-1 shrink-0">
+        <button
+          type="button"
+          onClick={onOpenResetModal}
+          aria-label="شروع دوباره یا ریست"
+          title="شروع دوباره / ریست"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 cursor-pointer whitespace-nowrap"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>ریست</span>
+        </button>
+
         <button
           type="button"
           onClick={onRenameEvent}

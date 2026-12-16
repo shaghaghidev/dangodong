@@ -1,5 +1,5 @@
 import { ArrowLeft, BookOpen, Info, Plus, Users, X } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { QUICK_EVENT_TITLES } from '../data/presets';
 
 interface StartViewProps {
@@ -14,9 +14,12 @@ export function StartView({
   onOpenGuide,
 }: StartViewProps) {
   const [title, setTitle] = useState(initialTitle);
+  const [titleError, setTitleError] = useState('');
   const [draftName, setDraftName] = useState('');
   const [members, setMembers] = useState<string[]>([]);
   const [helperNotice, setHelperNotice] = useState('');
+  const [memberSubmitError, setMemberSubmitError] = useState(false);
+  const titleInputRef = useRef<HTMLInputElement>(null);
 
   const addMembersFromInput = () => {
     const parsed = draftName
@@ -38,8 +41,12 @@ export function StartView({
     }
 
     if (uniqueToAdd.length > 0) {
+      const nextCount = members.length + uniqueToAdd.length;
       setMembers((prev) => [...prev, ...uniqueToAdd]);
       setHelperNotice('');
+      if (nextCount >= 2) {
+        setMemberSubmitError(false);
+      }
     } else {
       setHelperNotice('این نام قبلاً اضافه شده است.');
     }
@@ -60,12 +67,23 @@ export function StartView({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (members.length < 2) return;
-    const cleanTitle = title.trim() || 'دورهمی دوستانه';
+    const cleanTitle = title.trim();
+    if (!cleanTitle) {
+      setTitleError('لطفاً ابتدا نام سفر یا دورهمی را وارد کنید.');
+      titleInputRef.current?.focus();
+      if (members.length < 2) {
+        setMemberSubmitError(true);
+      }
+      return;
+    }
+    if (members.length < 2) {
+      setMemberSubmitError(true);
+      return;
+    }
     onStartEvent(cleanTitle, members);
   };
 
-  const canStart = members.length >= 2;
+  const canStart = Boolean(title.trim()) && members.length >= 2;
 
   return (
     <section className="mx-auto max-w-2xl">
@@ -81,7 +99,7 @@ export function StartView({
           اسم سفر و اسم رفقا رو اضافه کن تا همین الان با دَنـگُ دُنگ حساب‌ها رو صاف کنیم؛ بدون ثبت‌نام و کاملاً روی مرورگر خودت.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-7 space-y-6">
+        <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
           {/* Event Title Field */}
           <div>
             <label
@@ -91,19 +109,36 @@ export function StartView({
               اسم سفر یا دورهمی
             </label>
             <input
+              ref={titleInputRef}
               id="start-event-title"
               type="text"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="مثلاً سفر شمال یا شام آخر هفته"
-              className="accent-input mt-1.5 w-full min-h-[48px] rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              onChange={(e) => {
+                setTitle(e.target.value);
+                if (titleError) setTitleError('');
+              }}
+              placeholder="مثلاً نام سفر یا دورهمی را بنویسید"
+              aria-invalid={Boolean(titleError)}
+              className={`accent-input mt-1.5 w-full min-h-[48px] rounded-2xl border bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-white ${
+                titleError
+                  ? 'border-rose-400 dark:border-rose-500'
+                  : 'border-slate-200 dark:border-slate-700'
+              }`}
             />
+            {titleError && (
+              <p role="alert" className="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                {titleError}
+              </p>
+            )}
             <div className="mt-2.5 flex flex-wrap gap-2">
               {QUICK_EVENT_TITLES.map((preset) => (
                 <button
                   key={preset}
                   type="button"
-                  onClick={() => setTitle(preset)}
+                  onClick={() => {
+                    setTitle(preset);
+                    setTitleError('');
+                  }}
                   className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap"
                 >
                   {preset}
@@ -201,8 +236,15 @@ export function StartView({
 
           {/* Smart Validation + Action Buttons */}
           <div className="space-y-2.5 pt-1">
-            {!canStart && (
-              <p className="text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+            {members.length < 2 && (
+              <p
+                role={memberSubmitError ? 'alert' : undefined}
+                className={`text-center text-xs font-medium ${
+                  memberSubmitError
+                    ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
                 برای محاسبه دست‌کم دو نفر لازم است
               </p>
             )}
@@ -210,8 +252,9 @@ export function StartView({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="submit"
-                disabled={!canStart}
-                className="accent-bg inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold shadow-sm transition-all active:scale-[0.98] disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed cursor-pointer"
+                className={`accent-bg inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer ${
+                  !canStart ? 'opacity-80' : ''
+                }`}
               >
                 <span>شروع محاسبه دنگ</span>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />

@@ -20,10 +20,10 @@ export const EXPENSE_CATEGORIES: Array<{
   { id: 'other', label: 'متفرقه' },
 ];
 
-export function createEmptyEvent(title = 'دورهمی جدید'): DongEvent {
+export function createEmptyEvent(title: string): DongEvent {
   return {
     id: `evt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    title,
+    title: title.trim(),
     createdAt: Date.now(),
     treasurerId: null,
     members: [],

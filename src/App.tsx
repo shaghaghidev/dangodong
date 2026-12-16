@@ -8,6 +8,7 @@ import { GuideView } from './components/GuideView';
 import { Header, type ActiveTab } from './components/Header';
 import { MembersPoolTab } from './components/MembersPoolTab';
 import { ReceiptModal } from './components/ReceiptModal';
+import { ResetModal } from './components/ResetModal';
 import { SettlementTab } from './components/SettlementTab';
 import { StartView } from './components/StartView';
 import { SummarySidebar } from './components/SummarySidebar';
@@ -21,6 +22,7 @@ import type {
   ThemeMode,
 } from './types/dong';
 import { calculateSettlement } from './utils/dongEngine';
+import { copyToClipboard } from './utils/clipboard';
 import { decodeEventFromShareParam, encodeEventToShareParam } from './utils/shareCodec';
 
 const STORAGE_EVENTS_KEY = 'dongplus_events_v2';
@@ -39,7 +41,7 @@ function makeUniqueTitle(
   existingEvents: DongEvent[],
   excludeId?: string,
 ): string {
-  const base = desiredTitle.trim() || 'رویداد جدید';
+  const base = desiredTitle.trim();
   const existingTitles = new Set(
     existingEvents
       .filter((e) => e.id !== excludeId)
@@ -82,6 +84,9 @@ function loadInitialState(): {
 
   const seenIds = new Set<string>();
   events = events.filter((e) => {
+    if (!e || typeof e.id !== 'string' || typeof e.title !== 'string' || !e.title.trim()) {
+      return false;
+    }
     if (seenIds.has(e.id)) return false;
     seenIds.add(e.id);
     return true;
@@ -123,7 +128,7 @@ export default function App() {
   const [sharedNotice, setSharedNotice] = useState<string | null>(
     initial.importedSharedTitle,
   );
-  const [activeTab, setActiveTab] = useState<ActiveTab>('expenses');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('members');
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -160,6 +165,7 @@ export default function App() {
     mode: 'create' | 'rename';
   }>({ open: false, mode: 'create' });
   const [receiptModalOpen, setReceiptModalOpen] = useState(false);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
   // Undo Toast
   const [undoSnapshot, setUndoSnapshot] = useState<UndoSnapshot | null>(null);
@@ -182,11 +188,16 @@ export default function App() {
     }
   }, [theme, accent]);
 
-  // Persist events & activeEventId
+  // Persist events & activeEventId (remove keys cleanly when reset to empty)
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_EVENTS_KEY, JSON.stringify(events));
-      localStorage.setItem(STORAGE_ACTIVE_KEY, activeEventId);
+      if (events.length === 0) {
+        localStorage.removeItem(STORAGE_EVENTS_KEY);
+        localStorage.removeItem(STORAGE_ACTIVE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_EVENTS_KEY, JSON.stringify(events));
+        localStorage.setItem(STORAGE_ACTIVE_KEY, activeEventId);
+      }
     } catch {
       // Ignore quota errors
     }
@@ -273,6 +284,42 @@ export default function App() {
     setEvents(remaining);
     setActiveEventId(remaining[0].id);
     pushUndo(`رویداد «${activeEvent.title}» حذف شد.`, prevEvents, prevActive);
+  };
+
+  const handleResetCurrentEventExpenses = () => {
+    if (!activeEvent) return;
+    const prevEvents = events;
+    const prevActive = activeEvent.id;
+    updateActiveEvent((ev) => ({
+      ...ev,
+      expenses: [],
+      poolDeposits: [],
+      settledKeys: [],
+    }));
+    setResetModalOpen(false);
+    pushUndo(`هزینه‌ها و تسویه‌های «${activeEvent.title}» پاک شد.`, prevEvents, prevActive);
+  };
+
+  const handleFullReset = () => {
+    if (undoTimerRef.current) {
+      window.clearTimeout(undoTimerRef.current);
+    }
+    setUndoSnapshot(null);
+    setResetModalOpen(false);
+    setExpenseModalOpen(false);
+    setEditingExpense(null);
+    setEventModalState({ open: false, mode: 'create' });
+    setReceiptModalOpen(false);
+    setSharedNotice(null);
+    try {
+      localStorage.removeItem(STORAGE_EVENTS_KEY);
+      localStorage.removeItem(STORAGE_ACTIVE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setEvents([]);
+    setActiveEventId('');
+    setActiveTab('members');
   };
 
   // Member & Pool actions
@@ -412,15 +459,11 @@ export default function App() {
     });
   };
 
-  const handleCopyShareLink = async () => {
-    if (!activeEvent) return;
+  const handleCopyShareLink = async (): Promise<boolean> => {
+    if (!activeEvent) return false;
     const param = encodeEventToShareParam(activeEvent);
     const shareUrl = `${window.location.origin}${window.location.pathname}?data=${param}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch {
-      // Clipboard fallback ignored
-    }
+    return copyToClipboard(shareUrl);
   };
 
   const showCleanStart = !activeEvent;
@@ -449,7 +492,7 @@ export default function App() {
         <div className="mx-auto mt-4 max-w-6xl px-4 sm:px-6">
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
             <span>
-              رویداد «{sharedNotice}» از لینک اشتراک‌گذاری بارگذاری و در مرورگر شما ذخیره شد.
+              رویداد «{sharedNotice}» از لینک مشاهده حساب بارگذاری و در مرورگر شما ذخیره شد.
             </span>
             <button
               type="button"
@@ -464,7 +507,7 @@ export default function App() {
 
       <main className="mx-auto mt-6 max-w-6xl px-4 sm:px-6 transition-opacity duration-200">
         {activeTab === 'guide' ? (
-          <GuideView onStartNow={() => setActiveTab('expenses')} />
+          <GuideView onStartNow={() => setActiveTab(canAddExpense ? 'expenses' : 'members')} />
         ) : showCleanStart ? (
           <StartView
             onStartEvent={handleDirectStart}
@@ -481,6 +524,7 @@ export default function App() {
                 onCreateEvent={() => setEventModalState({ open: true, mode: 'create' })}
                 onRenameEvent={() => setEventModalState({ open: true, mode: 'rename' })}
                 onDeleteEvent={handleDeleteCurrentEvent}
+                onOpenResetModal={() => setResetModalOpen(true)}
               />
 
               <div className="grid gap-6 lg:grid-cols-12 items-start">
@@ -571,19 +615,6 @@ export default function App() {
         <div className="grid h-14 grid-cols-4 items-center">
           <button
             type="button"
-            onClick={() => setActiveTab('expenses')}
-            className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
-              activeTab === 'expenses'
-                ? 'accent-text font-bold'
-                : 'text-slate-500 dark:text-slate-400'
-            }`}
-          >
-            <Receipt className="h-5 w-5" aria-hidden="true" />
-            <span>هزینه‌ها</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => setActiveTab('members')}
             className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
               activeTab === 'members'
@@ -593,6 +624,19 @@ export default function App() {
           >
             <Users className="h-5 w-5" aria-hidden="true" />
             <span>اعضا</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('expenses')}
+            className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+              activeTab === 'expenses'
+                ? 'accent-text font-bold'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            <Receipt className="h-5 w-5" aria-hidden="true" />
+            <span>هزینه‌ها</span>
           </button>
 
           <button
@@ -655,6 +699,14 @@ export default function App() {
               onClose={() => setReceiptModalOpen(false)}
             />
           )}
+
+          <ResetModal
+            isOpen={resetModalOpen}
+            eventTitle={activeEvent.title}
+            onClose={() => setResetModalOpen(false)}
+            onResetCurrentExpenses={handleResetCurrentEventExpenses}
+            onFullReset={handleFullReset}
+          />
         </>
       )}
 

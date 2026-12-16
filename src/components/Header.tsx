@@ -47,8 +47,8 @@ export function Header({
   }, [themeMenuOpen]);
 
   const navItems: Array<{ id: ActiveTab; label: string }> = [
-    { id: 'expenses', label: 'هزینه‌ها' },
     { id: 'members', label: 'اعضا و صندوق' },
+    { id: 'expenses', label: 'هزینه‌ها' },
     { id: 'settlement', label: 'تسویه حساب' },
     { id: 'guide', label: 'چطوری کار می‌کنه؟' },
   ];
@@ -61,11 +61,18 @@ export function Header({
           href="#top"
           onClick={(e) => {
             e.preventDefault();
-            onTabChange('expenses');
+            onTabChange(canAddExpense ? 'expenses' : 'members');
           }}
-          className="text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 dark:text-white"
+          className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 dark:text-white"
         >
-          دَنـگُ دُنگ
+          <img
+            src="./logo.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-lg object-contain shrink-0"
+          />
+          <span>دَنـگُ دُنگ</span>
         </a>
 
         {/* Zone 2: Single-line navigation links */}

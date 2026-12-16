@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import type { DongEvent, SettlementResult } from '../types/dong';
+import { copyToClipboard } from '../utils/clipboard';
 import { formatMoney } from '../utils/persian';
 import { buildTextReport } from '../utils/textReport';
 
@@ -18,7 +19,7 @@ interface SettlementTabProps {
   settlement: SettlementResult;
   onToggleSettled: (transferKey: string) => void;
   onOpenReceiptModal: () => void;
-  onCopyShareLink: () => void;
+  onCopyShareLink: () => Promise<boolean>;
 }
 
 export function SettlementTab({
@@ -41,30 +42,28 @@ export function SettlementTab({
     totalTransfers > 0 ? Math.round((completedTransfers / totalTransfers) * 100) : 100;
 
   const handleCopyCard = async (key: string, cardNumber: string) => {
-    try {
-      await navigator.clipboard.writeText(cardNumber.replace(/-/g, ''));
+    const ok = await copyToClipboard(cardNumber.replace(/-/g, ''));
+    if (ok) {
       setCopiedCardKey(key);
       setTimeout(() => setCopiedCardKey(null), 1800);
-    } catch {
-      // Clipboard blocked
     }
   };
 
   const handleCopyReport = async () => {
     const report = buildTextReport(event, settlement);
-    try {
-      await navigator.clipboard.writeText(report);
+    const ok = await copyToClipboard(report);
+    if (ok) {
       setTextCopied(true);
       setTimeout(() => setTextCopied(false), 2000);
-    } catch {
-      // Clipboard blocked
     }
   };
 
-  const handleShareLink = () => {
-    onCopyShareLink();
-    setLinkCopied(true);
-    setTimeout(() => setLinkCopied(false), 2000);
+  const handleShareLink = async () => {
+    const ok = await onCopyShareLink();
+    if (ok) {
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
+    }
   };
 
   return (
@@ -112,17 +111,19 @@ export function SettlementTab({
             <button
               type="button"
               onClick={handleShareLink}
+              title="کپی لینک مشاهده و اشتراک‌گذاری این حساب برای ارسال در گروه"
+              aria-label="کپی لینک مشاهده و اشتراک‌گذاری این حساب برای ارسال در گروه"
               className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap"
             >
               {linkCopied ? (
                 <>
                   <Check className="h-4 w-4 accent-text" aria-hidden="true" />
-                  <span>لینک کپی شد</span>
+                  <span>لینک حساب کپی شد</span>
                 </>
               ) : (
                 <>
                   <Link2 className="h-4 w-4" aria-hidden="true" />
-                  <span>لینک اشتراک‌گذاری</span>
+                  <span>اشتراک‌گذاری حساب</span>
                 </>
               )}
             </button>

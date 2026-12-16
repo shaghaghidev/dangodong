@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import type { DongEvent, Member, PoolDeposit } from '../types/dong';
+import { copyToClipboard } from '../utils/clipboard';
 import {
   formatCardNumber,
   formatMoney,
@@ -74,10 +75,27 @@ export function MembersPoolTab({
       return;
     }
 
+    const existingSet = new Set(
+      event.members.map((m) => m.name.trim().toLocaleLowerCase('fa-IR')),
+    );
+    const uniqueNames: string[] = [];
+    for (const candidate of rawNames) {
+      const key = candidate.toLocaleLowerCase('fa-IR');
+      if (!existingSet.has(key)) {
+        existingSet.add(key);
+        uniqueNames.push(candidate);
+      }
+    }
+
+    if (uniqueNames.length === 0) {
+      setNameError('این نام قبلاً در فهرست اعضا ثبت شده است.');
+      return;
+    }
+
     const formattedCard = formatCardNumber(cardInput);
-    const entries = rawNames.map((n, idx) => ({
+    const entries = uniqueNames.map((n, idx) => ({
       name: n,
-      cardNumber: idx === 0 && rawNames.length === 1 && formattedCard ? formattedCard : undefined,
+      cardNumber: idx === 0 && uniqueNames.length === 1 && formattedCard ? formattedCard : undefined,
     }));
 
     onAddMembers(entries);
@@ -102,12 +120,10 @@ export function MembersPoolTab({
 
   const copyCard = async (member: Member) => {
     if (!member.cardNumber) return;
-    try {
-      await navigator.clipboard.writeText(member.cardNumber.replace(/-/g, ''));
+    const ok = await copyToClipboard(member.cardNumber.replace(/-/g, ''));
+    if (ok) {
       setCopiedCardId(member.id);
       setTimeout(() => setCopiedCardId(null), 1800);
-    } catch {
-      // Fallback ignored if clipboard blocked
     }
   };
 

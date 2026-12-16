@@ -32,7 +32,7 @@ export function EventModal({
     e.preventDefault();
     const trimmed = title.trim();
     if (!trimmed) {
-      setError('لطفاً نام رویداد یا سفر را وارد کنید.');
+      setError('لطفاً ابتدا نام سفر یا دورهمی را وارد کنید.');
       return;
     }
     onSubmit(trimmed);
@@ -74,11 +74,11 @@ export function EventModal({
                 setTitle(e.target.value);
                 setError('');
               }}
-              placeholder="مثلاً سفر کیش"
+              placeholder="مثلاً نام سفر یا دورهمی را بنویسید"
               className="accent-input mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             {error && (
-              <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+              <p role="alert" className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                 {error}
               </p>
             )}
